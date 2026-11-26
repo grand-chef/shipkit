@@ -1,0 +1,11 @@
+# Dépendances et artefacts de build
+node_modules/
+dist/
+*.tar.gz
+*.sha256
+
+# Fichiers locaux
+.DS_Store
+npm-debug.log*
+.env
+.env.*
