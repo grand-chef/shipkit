@@ -6,16 +6,16 @@ Alternative open-source à Claude Ship, pour OpenCode et GitHub.
 
 ## Installation
 
-Une ligne, épinglée sur la release `v1.0.0` :
+Une ligne, épinglée sur la release `v1.0.1` :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/grand-chef/shipkit/v1.0.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/grand-chef/shipkit/v1.0.1/install.sh | bash
 ```
 
 Le script télécharge l'archive de la release et son fichier `.sha256`, vérifie l'empreinte avant toute écriture, puis installe dans ton HOME. Pour installer une version précise depuis un dépôt donné :
 
 ```bash
-SHIPKIT_REPO=grand-chef/shipkit bash install.sh --version 1.0.0
+SHIPKIT_REPO=grand-chef/shipkit bash install.sh --version 1.0.1
 ```
 
 Le script installe :
@@ -56,11 +56,11 @@ Les artefacts sont construits localement, sans tag ni push :
 
 ```bash
 bash scripts/release.sh --out dist
-shasum -a 256 dist/shipkit-1.0.0.tar.gz
+shasum -a 256 dist/shipkit-1.0.1.tar.gz
 bash tests/release.test.sh
 ```
 
-`release.sh` produit `dist/shipkit-1.0.0.tar.gz` et son `.sha256` avec une liste de fichiers figée et un build reproductible. Le fichier `.sha256` doit être publié avec l'archive : l'installateur le télécharge et refuse toute installation si l'empreinte ne correspond pas. La procédure de publication (tag `v1.0.0`, upload des deux artefacts) reste à faire par un mainteneur.
+`release.sh` produit `dist/shipkit-1.0.1.tar.gz` et son `.sha256` avec une liste de fichiers figée et un build reproductible. Le fichier `.sha256` doit être publié avec l'archive : l'installateur le télécharge et refuse toute installation si l'empreinte ne correspond pas. La procédure de publication (tag `v1.0.1`, upload des deux artefacts) reste à faire par un mainteneur.
 
 ## Développement
 

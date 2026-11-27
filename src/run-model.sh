@@ -74,6 +74,32 @@ COMPOSED="$WORK/message.txt"
   fi
 } > "$COMPOSED"
 
+# `opencode run --format json` émet des événements JSONL : le texte utile est
+# dans part.text des événements type=text. On n'écrit qu'un objet JSON validé.
+cat > "$WORK/extract.js" <<'NODE'
+const fs = require("fs");
+const raw = fs.readFileSync(process.argv[2], "utf8");
+const lines = raw.split(/\r?\n/).filter(l => l.trim());
+if (!lines.length) process.exit(1);
+const texts = [];
+for (const line of lines) {
+  let event;
+  try { event = JSON.parse(line); } catch { process.exit(1); }
+  if (event && event.type === "text" && event.part && typeof event.part.text === "string") {
+    texts.push(event.part.text);
+  }
+}
+let candidate = texts.length ? texts.join("\n") : raw;
+candidate = candidate.replace(/```(?:json)?/gi, "");
+const start = candidate.indexOf("{");
+const end = candidate.lastIndexOf("}");
+if (start === -1 || end <= start) process.exit(1);
+let parsed;
+try { parsed = JSON.parse(candidate.slice(start, end + 1)); } catch { process.exit(1); }
+if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) process.exit(1);
+fs.writeFileSync(process.argv[3], JSON.stringify(parsed) + "\n");
+NODE
+
 is_quota() {
   grep -Eiq 'quota|rate limit|resource exhausted|429|usage limit|daily limit|insufficient' "$1"
 }
@@ -105,16 +131,16 @@ for model in "${MODELS[@]}"; do
     continue
   fi
 
-  # Un code de sortie 0 ne valide pas la réponse : avec --format json,
-  # exigeons un JSON parsable avant d'écrire quoi que ce soit.
-  if ! node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' \
-       "$OUT_TMP" >/dev/null 2>&1; then
+  # Un code de sortie 0 ne valide pas la réponse : on vérifie le JSON avant
+  # toute écriture, y compris quand la sortie est un flux d'événements JSONL.
+  CANDIDATE="$WORK/candidate"
+  if ! node "$WORK/extract.js" "$OUT_TMP" "$CANDIDATE" >/dev/null 2>&1; then
     LAST_ERROR="sortie non JSON du modèle $model"
     printf 'shipkit run-model: %s\n' "$LAST_ERROR" >&2
     continue
   fi
 
-  cp "$OUT_TMP" "$OUT_FILE"
+  cp "$CANDIDATE" "$OUT_FILE"
   printf 'SUCCESS model=%s out=%s\n' "$model" "$OUT_FILE"
   SUCCESS=1
   break

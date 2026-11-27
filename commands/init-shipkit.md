@@ -10,7 +10,7 @@ Initialise la configuration ShipKit d'un dépôt en copiant les fichiers du proj
 
 1. Copier `templates/shipkit.yml` vers `.github/shipkit/shipkit.yml` (ou l'emplacement convenu).
 2. Copier les deux workflows depuis `templates/.github/workflows/` vers `.github/workflows/`.
-3. Copier `prompts/review.md`, le moteur (`src/`) et le schéma (`schema/`) dans `.github/shipkit/`.
+3. Copier `prompts/review.md`, le moteur (`src/`), le schéma (`schema/`), `package.json` et `package-lock.json` dans `.github/shipkit/` : les workflows font `npm ci --prefix .github/shipkit`.
 4. Copier les instructions de watch vers `.shipkit/steward.md`.
 
 ## Règles

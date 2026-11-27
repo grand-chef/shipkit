@@ -1,6 +1,6 @@
 {
   "name": "shipkit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Alternative open-source à Claude Ship pour OpenCode",
   "engines": {

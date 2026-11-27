@@ -72,6 +72,27 @@ Périmètre : dépôt autonome installable en une ligne, commandes OpenCode loca
 - [x] Régénérer l'archive et vérifier l'empreinte inchangée (README non embarqué) — fichier : `dist/shipkit-1.0.0.tar.gz` — test : `release.test.sh::artefacts-release`
 - [x] Amender le commit et déplacer le tag `v1.0.0` — fichier : `.git/` — test : `publish.test.sh::tag-local`
 
+## Phase 11 — Correctifs révélés par la validation GitHub
+- [x] Test rouge : permissions du review et endpoint des checks conformes — fichier : `tests/evaluate.test.js` — test : `npm test` (échoue)
+- [x] Review : ajouter `pull-requests: read` (nécessaire à `gh pr diff`) — fichier : `templates/.github/workflows/shipkit-review.yml` — test : `evaluate.test.js::workflow-review-interdit-approve`
+- [x] Approvals : lire la revue via `commits/$SHA/check-runs`, pas `repos/.../check-runs` — fichier : `templates/.github/workflows/shipkit-approvals.yml` — test : `evaluate.test.js::workflow-approvals-check-uniquement`
+- [x] `/init-shipkit` : copier aussi `package.json` et `package-lock.json` dans `.github/shipkit/` — fichier : `commands/init-shipkit.md` — test : `evaluate.test.js::init-sans-cle-model`
+- [x] Rejouer la PR de test sur le dépôt `shipkit-validation` avec les templates corrigés — fichier : `.github/workflows/` du dépôt de validation — test : `gh pr checks 1` (approvals passe ; review bloqué par quota amont, refus correct)
+- [x] Test rouge : le lanceur accepte les événements JSONL (`type: text`, `part.text`) de `opencode run --format json` — fichier : `tests/run-model.test.sh` — test : `run-model.test.sh::evenements-jsonl` (échoue : sortie non JSON)
+- [x] Lanceur : extraire le texte des événements JSONL et n'écrire qu'un JSON valide — fichier : `src/run-model.sh` — test : `run-model.test.sh::evenements-jsonl`
+
+## Phase 12 — Release 1.0.1 et publication
+- [x] Version portée à 1.0.1 — fichier : `VERSION` — test : `install.test.sh::version-semver`
+- [x] Dépendances : version du paquet à 1.0.1 — fichier : `package.json` — test : `npm test`
+- [x] CHANGELOG : section 1.0.1 (deux correctifs de workflows) — fichier : `CHANGELOG.md` — test : `release.test.sh::changelog-version`
+- [x] README : URL et version épinglées en 1.0.1 — fichier : `README.md` — test : `release.test.sh::readme-release`
+- [x] Bootstrap : `DEFAULT_VERSION=1.0.1` — fichier : `install.sh` — test : `install.test.sh::curl-bash-sans-argument`
+- [x] Fixtures et tokens de release alignés sur 1.0.1 — fichiers : `tests/install.test.sh`, `tests/release.test.sh` — test : suites vertes
+- [x] Runbook : version 1.0.1 et nouvelle empreinte — fichier : `docs/PUBLISH.md` — test : `publish.test.sh::slug-coherent`
+- [x] Régénérer archive et `.sha256` — fichier : `dist/shipkit-1.0.1.tar.gz` — test : `release.test.sh::artefacts-release`
+- [x] Commit, tag `v1.0.1`, push, release avec les deux artefacts — fichier : `.git/` — test : `gh release view v1.0.1`
+- [x] Vérifier `install.sh --version 1.0.1` et le `curl | bash` épinglé sur la vraie release — fichier : `docs/PUBLISH.md` — test : installation dans un HOME jetable
+
 ## Journal
 
 | Décision | Raison |
@@ -104,3 +125,7 @@ Périmètre : dépôt autonome installable en une ligne, commandes OpenCode loca
 | Aucun push effectué : amend + déplacement de tag sans risque | Le tag local doit contenir le correctif avant publication |
 | Slug adapté au compte `grand-chef` | Le README et l'installateur pointent vers un dépôt réellement contrôlé par le mainteneur |
 | README absent de l'archive figée | Changer son slug ne modifie pas l'empreinte ; la cohérence runbook/artefact est tout de même testée |
+| Validation sur un dépôt réel avant correction | `gh pr diff` exige `pull-requests: read` ; `GET /repos/{repo}/check-runs` n'existe pas |
+| Hotfix 1.0.1 plutôt qu'une correction silencieuse sur main | Les utilisateurs de 1.0.0 doivent pouvoir installer une release corrigée |
+| `--format json` émet des événements JSONL | Le lanceur extrait `part.text` et n'écrit qu'un JSON valide |
+| Quota amont sur `big-pickle` pendant la PR de test | Le refus est correct : aucun SUCCESS, aucun check de review trompeur |

@@ -134,4 +134,19 @@ if grep -q 'SUCCESS' <<<"$LOG_OUT"; then fail "SUCCESS affiché sur sortie inval
 unset FAKE_RESPONSE FAKE_EXIT
 ok "code de sortie trompeur refusé (JSON invalide)"
 
+# ---------------------------------------------------------------------------
+CASE=evenements-jsonl
+: > "$FAKE_LOG"
+export FAKE_RESPONSE='{"type":"step_start","part":{"type":"step-start"}}
+{"type":"text","part":{"type":"text","text":"```json\n{\"verdict\":\"pass\",\"findings\":[]}\n```"}}
+{"type":"step_finish","part":{"type":"step-finish"}}'
+OUT6="$TMP/out6.json"
+if ! LOG_OUT="$(run_launcher "$OUT6" 2>"$TMP/err6")"; then
+  fail "événements JSONL refusés : $(tr '\n' ' ' < "$TMP/err6")"
+fi
+grep -q 'SUCCESS' <<<"$LOG_OUT" || fail "SUCCESS absent sur événements JSONL"
+grep -q '"verdict"' "$OUT6" || fail "verdict absent de la sortie extraite"
+unset FAKE_RESPONSE
+ok "événements JSONL : texte extrait et JSON validé"
+
 printf '\nTous les tests du lanceur passent.\n'

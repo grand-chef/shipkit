@@ -162,6 +162,7 @@ test('workflow-review-interdit-approve', () => {
   assert.ok(!text.includes('gh pr merge'), 'le workflow de review ne doit pas merger');
   assert.ok(!text.includes('pull-requests: write'), 'le reviewer ne doit pas avoir de droit sur les PR');
   assert.ok(text.includes('checks: write'), 'les findings doivent être publiés comme check');
+  assert.ok(text.includes('pull-requests: read'), 'le reviewer doit pouvoir lire le diff de la PR');
   assert.ok(text.includes('https://opencode.ai/v2/install'), 'URL d’installation incorrecte');
   // Les flags --auto / --format json sont portés par le lanceur (Phase 5),
   // et vérifiés dans tests/run-model.test.sh.
@@ -175,6 +176,12 @@ test('workflow-approvals-check-uniquement', () => {
   assert.ok(text.includes('src/decide.js'), 'la décision doit venir du moteur');
   assert.ok(text.includes('checks: write'), 'le workflow doit publier un check');
   assert.ok(text.includes('canApprove'), 'la publication d’une approbation doit être conditionnée');
+  assert.ok(text.includes('commits/$SHA/check-runs'), 'la revue doit être lue via le commit');
+  assert.equal(
+    (text.match(/repos\/\$GITHUB_REPOSITORY\/check-runs/g) || []).length,
+    1,
+    'un seul appel à /check-runs (le POST) : la lecture passe par le commit'
+  );
   assert.match(text, /gh pr review .* --approve/, 'approbation conditionnelle attendue');
 });
 
@@ -206,7 +213,7 @@ test('steward-sans-review', () => {
 
 test('init-sans-cle-model', () => {
   const text = read('commands/init-shipkit.md');
-  for (const token of ['templates/shipkit.yml', 'workflows', 'observe']) {
+  for (const token of ['templates/shipkit.yml', 'workflows', 'observe', 'package.json', 'package-lock.json']) {
     assert.ok(text.includes(token), '/init-shipkit doit mentionner « ' + token + ' »');
   }
   assert.ok(!/^\s*model\s*:/m.test(text), '/init-shipkit ne doit pas écrire de clé model en dur');

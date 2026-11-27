@@ -41,7 +41,7 @@ jobs:
           APPROVALS="$(gh pr view "$PR_NUMBER" --json reviews \
             --jq '[.reviews[] | select(.state == "APPROVED" and .author.__typename == "User" and .author.login != "'"$AUTHOR"'")] | length')"
 
-          CHECK="$(gh api "repos/$GITHUB_REPOSITORY/check-runs" \
+          CHECK="$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs" \
             --jq '[.check_runs[] | select(.name == "ShipKit Review") | .conclusion] | first // "pending"')"
           case "$CHECK" in
             success) REVIEW=pass ;;

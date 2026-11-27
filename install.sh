@@ -32,7 +32,7 @@ FORCE=0
 
 # Version du tag qui sert ce bootstrap : c'est celle installée par `curl | bash`.
 # À mettre à jour à chaque release avant de tagguer.
-DEFAULT_VERSION="1.0.0"
+DEFAULT_VERSION="1.0.1"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in

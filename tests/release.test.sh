@@ -103,10 +103,10 @@ ok "build reproductible"
 # ---------------------------------------------------------------------------
 CASE=changelog-version
 CHANGELOG="$(cat "$ROOT/CHANGELOG.md")"
-for token in '1.0.0' 'observe' 'SHA256'; do
+for token in '1.0.0' '1.0.1' 'observe' 'SHA256'; do
   grep -Fq "$token" "$ROOT/CHANGELOG.md" || fail "CHANGELOG : « $token » absent"
 done
-ok "CHANGELOG documente la 1.0.0"
+ok "CHANGELOG documente la 1.0.0 et la 1.0.1"
 
 # ---------------------------------------------------------------------------
 CASE=licence-mit
@@ -118,9 +118,9 @@ ok "licence MIT présente"
 # ---------------------------------------------------------------------------
 CASE=readme-release
 for token in \
-  'https://raw.githubusercontent.com/grand-chef/shipkit/v1.0.0/install.sh' \
+  'https://raw.githubusercontent.com/grand-chef/shipkit/v1.0.1/install.sh' \
   'SHIPKIT_REPO=grand-chef/shipkit' \
-  '--version 1.0.0' \
+  '--version 1.0.1' \
   'scripts/release.sh' \
   'sha256'; do
   grep -Fq -- "$token" "$ROOT/README.md" || fail "README : « $token » absent"
