@@ -113,15 +113,15 @@ Périmètre : dépôt autonome installable en une ligne, commandes OpenCode loca
 - [x] Régénérer l'archive et publier tag `v1.1.0` + release — fichiers : `dist/shipkit-1.1.0.tar.gz`, `.git/` — test : `install.sh --version 1.1.0`
 
 ## Phase 15 — Contribution-ready
-- [ ] CI du dépôt : `npm test` + 4 suites shell sur chaque PR — fichier : `.github/workflows/tests.yml` — test : `gh run list --workflow tests.yml`
-- [ ] Guide contributeur : setup, tests, release, règles de sécurité — fichier : `CONTRIBUTING.md` — test : relecture
-- [ ] Procédure de signalement d'une vulnérabilité — fichier : `SECURITY.md` — test : relecture
-- [ ] Template d'issue — fichier : `.github/ISSUE_TEMPLATE/bug_report.yml` — test : relecture
-- [ ] Template de PR (check-list tests + sécurité) — fichier : `.github/pull_request_template.md` — test : relecture
-- [ ] README : section Contribuer, badge CI, correction de la phrase « reste à faire » — fichier : `README.md` — test : `install.test.sh::readme-commandes-et-chemins-valides`
-- [ ] Métadonnées GitHub : description et topics — fichier : dépôt `grand-chef/shipkit` — test : `gh repo view --json description,repositoryTopics`
-- [ ] Branch protection : exiger le check `Tests` une fois la CI active sur `main` — fichier : dépôt `grand-chef/shipkit` — test : `gh api repos/.../branches/main/protection`
-- [ ] Décision sur le dépôt jetable `shipkit-validation` (garder comme preuve ou supprimer) — fichier : dépôt `shipkit-validation` — test : accord utilisateur
+- [x] CI du dépôt : `npm test` + 4 suites shell sur chaque PR — fichier : `.github/workflows/tests.yml` — test : `gh run list --workflow tests.yml` (vert sur `main`)
+- [x] Guide contributeur : setup, tests, release, règles de sécurité — fichier : `CONTRIBUTING.md` — test : relecture
+- [x] Procédure de signalement d'une vulnérabilité — fichier : `SECURITY.md` — test : relecture
+- [x] Template d'issue — fichier : `.github/ISSUE_TEMPLATE/bug_report.yml` — test : relecture
+- [x] Template de PR (check-list tests + sécurité) — fichier : `.github/pull_request_template.md` — test : relecture
+- [x] README : section Contribuer, badge CI, correction de la phrase « reste à faire » — fichier : `README.md` — test : `install.test.sh::readme-commandes-et-chemins-valides`
+- [x] Métadonnées GitHub : description et topics — fichier : dépôt `grand-chef/shipkit` — test : `gh repo view --json description,repositoryTopics`
+- [x] Branch protection : exiger le check `Tests` une fois la CI active sur `main` — fichier : dépôt `grand-chef/shipkit` — test : `gh api repos/.../branches/main/protection`
+- [ ] Décision sur le dépôt jetable `shipkit-validation` (gardé en l'attente d'un accord) — fichier : dépôt `shipkit-validation` — test : accord utilisateur
 
 ## Journal
 
@@ -163,3 +163,5 @@ Périmètre : dépôt autonome installable en une ligne, commandes OpenCode loca
 | Choix gratuit/payant laissé au mainteneur | Mode `free` par défaut sans secret ; mode `paid` activé par `OPENCODE_API_KEY` + `SHIPKIT_REVIEW_MODEL` |
 | Quota = check `neutral`, jamais `failure` ni approbation | Une limite externe ne doit ni bloquer une PR ni produire un `SUCCESS` trompeur |
 | Version 1.1.0 pour le choix de mode | Ajout de fonctionnalité configurable, pas simple correction |
+| Build reproductible inter-plateformes via writers Node | `tar` et `gzip` système produisent des octets différents entre macOS et Linux |
+| CI `Tests` requise en branch protection | Aucun check n'existait dans ce dépôt ; les workflows ShipKit restent des templates |
