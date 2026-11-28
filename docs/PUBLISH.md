@@ -5,7 +5,7 @@ Le tag local `v1.1.0` et les artefacts `dist/` sont prêts. Ce guide décrit la 
 Empreinte attendue de l'archive (le fichier `.sha256` doit être uploadé tel quel) :
 
 ```
-11c1be87fa68a5dc062d2c968124b3b52ef77addcd1e9a81bd5666825068878a  shipkit-1.1.0.tar.gz
+2c159e32ebf59af38283ea6023606f45aa3d3f36ee6ab3206f10b72e490595b9  shipkit-1.1.0.tar.gz
 ```
 
 ## 1. Créer le dépôt et pousser le tag

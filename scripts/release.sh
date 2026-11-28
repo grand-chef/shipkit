@@ -70,9 +70,9 @@ done
 ARCHIVE="$OUT_DIR/shipkit-$VERSION.tar.gz"
 SHA_FILE="$ARCHIVE.sha256"
 
-# Le writer Node fixe owner, mode et mtime : l'archive est identique sur macOS et Linux.
-# gzip -n supprime son propre horodatage.
-node "$ROOT/scripts/tar.js" "$ROOT" "${FILES[@]}" | gzip -n > "$ARCHIVE"
+# Les writers Node fixent owner, mode, mtime et la compression : l'archive est
+# identique sur macOS et Linux, indépendamment des versions de tar et gzip.
+node "$ROOT/scripts/tar.js" "$ROOT" "${FILES[@]}" | node "$ROOT/scripts/gzip.js" > "$ARCHIVE"
 
 if command -v shasum >/dev/null 2>&1; then
   HASH="$(shasum -a 256 "$ARCHIVE" | awk '{print $1}')"
