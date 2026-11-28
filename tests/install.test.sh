@@ -24,7 +24,7 @@ make_fixture() {
   printf 'init fixture\n' > "$src/commands/init-shipkit.md"
   printf 'policy fixture\n' > "$src/templates/shipkit.yml"
   printf 'review fixture\n' > "$src/prompts/review.md"
-  printf '1.0.1\n' > "$src/VERSION"
+  printf '1.1.0\n' > "$src/VERSION"
   cp "$UNINSTALL" "$src/uninstall.sh"
 }
 
@@ -119,8 +119,8 @@ FAKE_RELEASE="$TMP/fake-release"
 BIN="$TMP/bin"
 mkdir -p "$FAKE_RELEASE" "$BIN"
 export FAKE_RELEASE
-(cd "$SRC" && tar -czf "$FAKE_RELEASE/shipkit-1.0.1.tar.gz" .)
-shasum -a 256 "$FAKE_RELEASE/shipkit-1.0.1.tar.gz" > "$FAKE_RELEASE/shipkit-1.0.1.tar.gz.sha256"
+(cd "$SRC" && tar -czf "$FAKE_RELEASE/shipkit-1.1.0.tar.gz" .)
+shasum -a 256 "$FAKE_RELEASE/shipkit-1.1.0.tar.gz" > "$FAKE_RELEASE/shipkit-1.1.0.tar.gz.sha256"
 cat > "$BIN/curl" <<'CURL'
 #!/usr/bin/env bash
 set -euo pipefail
@@ -134,8 +134,8 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 case "$url" in
-  */shipkit-*.tar.gz.sha256) cp "$FAKE_RELEASE/shipkit-1.0.1.tar.gz.sha256" "$out" ;;
-  */shipkit-*.tar.gz)        cp "$FAKE_RELEASE/shipkit-1.0.1.tar.gz" "$out" ;;
+  */shipkit-*.tar.gz.sha256) cp "$FAKE_RELEASE/shipkit-1.1.0.tar.gz.sha256" "$out" ;;
+  */shipkit-*.tar.gz)        cp "$FAKE_RELEASE/shipkit-1.1.0.tar.gz" "$out" ;;
   *) printf 'curl simulé : URL inattendue %s\n' "$url" >&2; exit 1 ;;
 esac
 CURL
@@ -147,7 +147,7 @@ if ! PATH="$BIN:$PATH" bash "$INSTALL" --home "$HOME_4" >/dev/null 2>&1; then
 fi
 assert_file "$HOME_4/.config/opencode/commands/ship.md"
 assert_file "$HOME_4/.local/share/shipkit/uninstall.sh"
-assert_eq "$(cat "$HOME_4/.local/share/shipkit/VERSION")" "1.0.1"
+assert_eq "$(cat "$HOME_4/.local/share/shipkit/VERSION")" "1.1.0"
 ok "curl | bash sans argument : version épinglée installée"
 
 printf '\nTous les tests de l’installateur passent.\n'

@@ -21,6 +21,7 @@ CASE=registre-modeles-actifs
 LIST="$(node "$MODELS")"
 [[ -n "$LIST" ]] || fail "registre vide"
 grep -Fxq 'opencode/big-pickle' <<<"$LIST" || fail "big-pickle absent du registre actif"
+grep -Fxq 'opencode/hy4-flash-free' <<<"$LIST" || fail "hy4-flash-free absent du registre actif"
 if grep -Eq 'glm-4\.7-free|kimi-k2\.5-free' <<<"$LIST"; then
   fail "un modèle retiré est encore dans le registre actif"
 fi
@@ -95,7 +96,7 @@ ok "repli : premier modèle puis second"
 # ---------------------------------------------------------------------------
 CASE=modele-inexistant
 : > "$FAKE_LOG"
-export FAKE_REJECT='opencode/big-pickle'
+export FAKE_REJECT='opencode/big-pickle opencode/hy4-flash-free'
 OUT3="$TMP/out3.json"
 if LOG_OUT="$(run_launcher "$OUT3" 2>"$TMP/err3")"; then
   fail "succès alors qu'aucun modèle n'est disponible"
@@ -148,5 +149,21 @@ grep -q 'SUCCESS' <<<"$LOG_OUT" || fail "SUCCESS absent sur événements JSONL"
 grep -q '"verdict"' "$OUT6" || fail "verdict absent de la sortie extraite"
 unset FAKE_RESPONSE
 ok "événements JSONL : texte extrait et JSON validé"
+
+# ---------------------------------------------------------------------------
+CASE=quota-code-exit-3
+: > "$FAKE_LOG"
+export FAKE_RESPONSE='{"error":"rate limit exceeded, quota exhausted"}'
+export FAKE_EXIT=0
+OUT7="$TMP/out7.json"
+if run_launcher "$OUT7" 2>"$TMP/err7" >/dev/null; then
+  fail "quota accepté alors qu'un code dédié est attendu"
+else
+  QUOTA_CODE=$?
+fi
+[[ "$QUOTA_CODE" -eq 3 ]] || fail "code de sortie quota : attendu 3, obtenu $QUOTA_CODE"
+[[ ! -e "$OUT7" ]] || fail "sortie écrite malgré le quota"
+unset FAKE_RESPONSE FAKE_EXIT
+ok "quota : code de sortie dédié 3"
 
 printf '\nTous les tests du lanceur passent.\n'

@@ -2,6 +2,20 @@
 
 Toutes les modifications notables sont documentées ici. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le versioning [SemVer](https://semver.org/).
 
+## 1.1.0 — 2026-11-28
+
+Le mode de revue devient configurable ; une limite externe ne bloque plus les PR.
+
+### Ajouté
+
+- Deux modes au choix du mainteneur : `free` par défaut (modèles gratuits vérifiés) et `paid` via `SHIPKIT_REVIEW_MODE = paid`, `SHIPKIT_REVIEW_MODEL` et le secret `OPENCODE_API_KEY`.
+- `opencode/hy4-flash-free` ajouté au registre gratuit comme repli.
+- Code de sortie dédié (3) du lanceur pour distinguer un quota des autres échecs.
+
+### Corrigé
+
+- Sur quota ou configuration payante incomplète, le check `ShipKit Review` passe en `neutral` au lieu de `failure` ; `ShipKit Approvals` traite `neutral` comme `pending` et n'approuve jamais.
+
 ## 1.0.1 — 2026-11-27
 
 Hotfix de la 1.0.0, après validation sur un dépôt GitHub réel.

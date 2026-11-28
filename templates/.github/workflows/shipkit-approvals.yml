@@ -46,6 +46,7 @@ jobs:
           case "$CHECK" in
             success) REVIEW=pass ;;
             failure) REVIEW=fail ;;
+            neutral) REVIEW=pending ;;
             *) REVIEW=pending ;;
           esac
 

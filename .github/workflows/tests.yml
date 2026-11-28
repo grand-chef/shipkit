@@ -1,0 +1,43 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Construire les artefacts de release
+        run: bash scripts/release.sh --out dist
+
+      - name: Moteur de décision
+        run: npm test
+
+      - name: Installateur
+        run: bash tests/install.test.sh
+
+      - name: Lanceur de modèles
+        run: bash tests/run-model.test.sh
+
+      - name: Release
+        run: bash tests/release.test.sh
+
+      - name: Publication
+        run: bash tests/publish.test.sh

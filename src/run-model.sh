@@ -106,6 +106,7 @@ is_quota() {
 
 LAST_ERROR="aucun modèle tenté"
 SUCCESS=0
+QUOTA=0
 
 for model in "${MODELS[@]}"; do
   OUT_TMP="$WORK/out"
@@ -120,6 +121,7 @@ for model in "${MODELS[@]}"; do
   set -e
 
   if is_quota "$OUT_TMP" || is_quota "$ERR_TMP"; then
+    QUOTA=1
     LAST_ERROR="quota ou limite atteinte sur $model"
     printf 'shipkit run-model: %s\n' "$LAST_ERROR" >&2
     continue
@@ -148,5 +150,7 @@ done
 
 if [[ "$SUCCESS" -eq 0 ]]; then
   printf 'shipkit run-model: ÉCHEC — aucun modèle exploitable (%s)\n' "$LAST_ERROR" >&2
+  # Code dédié : le workflow peut publier un check neutre au lieu d'un échec.
+  if [[ "$QUOTA" -eq 1 ]]; then exit 3; fi
   exit 1
 fi

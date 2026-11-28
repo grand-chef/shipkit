@@ -4,7 +4,7 @@
 // OpenCode. Un modèle retiré n'est pas un repli : il ne ferait que masquer
 // l'erreur. Date de vérification ci-dessous, à rafraîchir à chaque revue.
 
-const VERIFIED_AT = '2026-11-26';
+const VERIFIED_AT = '2026-11-27';
 
 const RETIRED = [
   'opencode/glm-4.7-free',
@@ -13,6 +13,7 @@ const RETIRED = [
 
 const ACTIVE = [
   'opencode/big-pickle',
+  'opencode/hy4-flash-free',
 ];
 
 if (require.main === module) {

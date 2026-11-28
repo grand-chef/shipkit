@@ -12,10 +12,10 @@ CASE=runbook-commandes
 RUNBOOK="$ROOT/docs/PUBLISH.md"
 [[ -f "$RUNBOOK" ]] || fail "runbook absent : $RUNBOOK"
 for token in \
-  'git push origin v1.0.1' \
-  'gh release create v1.0.1' \
-  'shipkit-1.0.1.tar.gz.sha256' \
-  'install.sh --version 1.0.1' \
+  'git push origin v1.1.0' \
+  'gh release create v1.1.0' \
+  'shipkit-1.1.0.tar.gz.sha256' \
+  'install.sh --version 1.1.0' \
   'branch protection'; do
   grep -Fq -- "$token" "$RUNBOOK" || fail "runbook : « $token » absent"
 done
@@ -26,14 +26,14 @@ CASE=tag-local
 if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   fail "pas de dépôt git dans $ROOT"
 fi
-TAG="$(git rev-parse --verify -q 'refs/tags/v1.0.1' || true)"
-[[ -n "$TAG" ]] || fail "tag v1.0.1 absent"
-[[ "$(git cat-file -t "$TAG")" == "tag" ]] || fail "le tag v1.0.1 n'est pas annoté"
-ok "tag annoté v1.0.1 présent"
+TAG="$(git rev-parse --verify -q 'refs/tags/v1.1.0' || true)"
+[[ -n "$TAG" ]] || fail "tag v1.1.0 absent"
+[[ "$(git cat-file -t "$TAG")" == "tag" ]] || fail "le tag v1.1.0 n'est pas annoté"
+ok "tag annoté v1.1.0 présent"
 
 # ---------------------------------------------------------------------------
 CASE=contenu-tag
-COMMIT="$(git rev-parse 'v1.0.1^{commit}')"
+COMMIT="$(git rev-parse 'v1.1.0^{commit}')"
 for file in install.sh uninstall.sh VERSION; do
   git cat-file -e "$COMMIT:$file" 2>/dev/null || fail "fichier absent du tag : $file"
 done
@@ -57,7 +57,7 @@ for file in install.sh README.md docs/PUBLISH.md tests/release.test.sh; do
     fail "ancien slug présent dans $file"
   fi
 done
-EXPECTED="$(awk 'NR==1 {print $1}' "$ROOT/dist/shipkit-1.0.1.tar.gz.sha256")"
+EXPECTED="$(awk 'NR==1 {print $1}' "$ROOT/dist/shipkit-1.1.0.tar.gz.sha256")"
 grep -Fq -- "$EXPECTED" "$RUNBOOK" || fail "runbook : empreinte obsolète ($EXPECTED)"
 ok "slug et empreinte cohérents"
 

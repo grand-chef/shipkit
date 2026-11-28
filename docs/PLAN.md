@@ -93,6 +93,36 @@ Périmètre : dépôt autonome installable en une ligne, commandes OpenCode loca
 - [x] Commit, tag `v1.0.1`, push, release avec les deux artefacts — fichier : `.git/` — test : `gh release view v1.0.1`
 - [x] Vérifier `install.sh --version 1.0.1` et le `curl | bash` épinglé sur la vraie release — fichier : `docs/PUBLISH.md` — test : installation dans un HOME jetable
 
+## Phase 13 — Repli de modèle gratuit (supersédée par la Phase 14)
+- [ ] Test rouge : le registre contient `opencode/hy4-flash-free` en repli — fichier : `tests/run-model.test.sh` — test : `run-model.test.sh::registre-modeles-actifs` (échoue)
+- [ ] Registre : ajouter le repli vérifié, date portée à 2026-11-27 — fichier : `src/models.js` — test : `run-model.test.sh::registre-modeles-actifs`
+- [ ] Relancer la review sur le dépôt de validation avec le registre mis à jour — fichier : `.github/shipkit/src/models.js` du dépôt de validation — test : `gh pr checks 1`
+
+## Phase 14 — Mode de revue au choix du mainteneur (1.1.0)
+- [x] Remplacer la Phase 13 : le choix gratuit/payant appartient au mainteneur de chaque dépôt, pas au produit — fichier : `docs/PLAN.md` — test : relecture du plan
+- [x] Test rouge : le quota sort avec un code dédié (3) — fichier : `tests/run-model.test.sh` — test : `run-model.test.sh::quota-code-exit-3` (échoue : code 1)
+- [x] Lanceur : distinguer quota (exit 3) des autres échecs — fichier : `src/run-model.sh` — test : `run-model.test.sh::quota-code-exit-3`
+- [x] Test rouge : workflow pilote `SHIPKIT_REVIEW_MODE` et publie un check `neutral` sur quota — fichier : `tests/evaluate.test.js` — test : `npm test` (échoue)
+- [x] Review : mode `free` par défaut, `paid` via secret `OPENCODE_API_KEY` + variable `SHIPKIT_REVIEW_MODEL`, `neutral` sur quota — fichier : `templates/.github/workflows/shipkit-review.yml` — test : `evaluate.test.js::workflow-review-interdit-approve`
+- [x] Approvals : `neutral` est traité comme `pending`, jamais comme approbation — fichier : `templates/.github/workflows/shipkit-approvals.yml` — test : `evaluate.test.js::workflow-approvals-check-uniquement`
+- [x] Registre : `opencode/hy4-flash-free` comme repli gratuit, date 2026-11-27 — fichier : `src/models.js` — test : `run-model.test.sh::registre-modeles-actifs`
+- [x] Documenter les deux modes (gratuit par défaut, payant optionnel, quota neutre) — fichier : `README.md` — test : `release.test.sh::readme-release`
+- [x] Runbook : configuration du secret et de la variable — fichier : `docs/PUBLISH.md` — test : `publish.test.sh::slug-coherent`
+- [x] Version 1.1.0 et changelog — fichiers : `VERSION`, `package.json`, `package-lock.json`, `CHANGELOG.md` — test : `release.test.sh::changelog-version`
+- [x] Bootstrap et tests alignés sur 1.1.0 — fichiers : `install.sh`, `tests/install.test.sh`, `tests/release.test.sh`, `tests/publish.test.sh` — test : suites vertes
+- [x] Régénérer l'archive et publier tag `v1.1.0` + release — fichiers : `dist/shipkit-1.1.0.tar.gz`, `.git/` — test : `install.sh --version 1.1.0`
+
+## Phase 15 — Contribution-ready
+- [ ] CI du dépôt : `npm test` + 4 suites shell sur chaque PR — fichier : `.github/workflows/tests.yml` — test : `gh run list --workflow tests.yml`
+- [ ] Guide contributeur : setup, tests, release, règles de sécurité — fichier : `CONTRIBUTING.md` — test : relecture
+- [ ] Procédure de signalement d'une vulnérabilité — fichier : `SECURITY.md` — test : relecture
+- [ ] Template d'issue — fichier : `.github/ISSUE_TEMPLATE/bug_report.yml` — test : relecture
+- [ ] Template de PR (check-list tests + sécurité) — fichier : `.github/pull_request_template.md` — test : relecture
+- [ ] README : section Contribuer, badge CI, correction de la phrase « reste à faire » — fichier : `README.md` — test : `install.test.sh::readme-commandes-et-chemins-valides`
+- [ ] Métadonnées GitHub : description et topics — fichier : dépôt `grand-chef/shipkit` — test : `gh repo view --json description,repositoryTopics`
+- [ ] Branch protection : exiger le check `Tests` une fois la CI active sur `main` — fichier : dépôt `grand-chef/shipkit` — test : `gh api repos/.../branches/main/protection`
+- [ ] Décision sur le dépôt jetable `shipkit-validation` (garder comme preuve ou supprimer) — fichier : dépôt `shipkit-validation` — test : accord utilisateur
+
 ## Journal
 
 | Décision | Raison |
@@ -129,3 +159,7 @@ Périmètre : dépôt autonome installable en une ligne, commandes OpenCode loca
 | Hotfix 1.0.1 plutôt qu'une correction silencieuse sur main | Les utilisateurs de 1.0.0 doivent pouvoir installer une release corrigée |
 | `--format json` émet des événements JSONL | Le lanceur extrait `part.text` et n'écrit qu'un JSON valide |
 | Quota amont sur `big-pickle` pendant la PR de test | Le refus est correct : aucun SUCCESS, aucun check de review trompeur |
+| `hy4-flash-free` vérifié dans la doc officielle (2026-11-27) | Repli gratuit, mais quota journalier partagé avec les autres modèles gratuits |
+| Choix gratuit/payant laissé au mainteneur | Mode `free` par défaut sans secret ; mode `paid` activé par `OPENCODE_API_KEY` + `SHIPKIT_REVIEW_MODEL` |
+| Quota = check `neutral`, jamais `failure` ni approbation | Une limite externe ne doit ni bloquer une PR ni produire un `SUCCESS` trompeur |
+| Version 1.1.0 pour le choix de mode | Ajout de fonctionnalité configurable, pas simple correction |

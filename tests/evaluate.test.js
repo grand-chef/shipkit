@@ -168,6 +168,11 @@ test('workflow-review-interdit-approve', () => {
   // et vérifiés dans tests/run-model.test.sh.
   assert.ok(text.includes('src/run-model.sh'), 'le workflow doit passer par le lanceur');
   assert.ok(text.includes('prompts/review.md'), 'le workflow doit utiliser le prompt de review');
+  assert.ok(text.includes('SHIPKIT_REVIEW_MODE'), 'le mode de revue doit être configurable');
+  assert.ok(text.includes('secrets.OPENCODE_API_KEY'), 'le mode payant doit lire la clé depuis un secret');
+  assert.ok(text.includes('vars.SHIPKIT_REVIEW_MODEL'), 'le modèle payant doit venir d une variable');
+  assert.ok(text.includes('-eq 3'), 'le code de quota doit être distingué');
+  assert.ok(text.includes('CONCLUSION=neutral'), 'un quota doit publier un check neutre');
 });
 
 test('workflow-approvals-check-uniquement', () => {
@@ -177,6 +182,7 @@ test('workflow-approvals-check-uniquement', () => {
   assert.ok(text.includes('checks: write'), 'le workflow doit publier un check');
   assert.ok(text.includes('canApprove'), 'la publication d’une approbation doit être conditionnée');
   assert.ok(text.includes('commits/$SHA/check-runs'), 'la revue doit être lue via le commit');
+  assert.ok(text.includes('neutral) REVIEW=pending'), 'un check neutre doit rester en attente, jamais approuvé');
   assert.equal(
     (text.match(/repos\/\$GITHUB_REPOSITORY\/check-runs/g) || []).length,
     1,
