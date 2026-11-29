@@ -121,7 +121,7 @@ Périmètre : dépôt autonome installable en une ligne, commandes OpenCode loca
 - [x] README : section Contribuer, badge CI, correction de la phrase « reste à faire » — fichier : `README.md` — test : `install.test.sh::readme-commandes-et-chemins-valides`
 - [x] Métadonnées GitHub : description et topics — fichier : dépôt `grand-chef/shipkit` — test : `gh repo view --json description,repositoryTopics`
 - [x] Branch protection : exiger le check `Tests` une fois la CI active sur `main` — fichier : dépôt `grand-chef/shipkit` — test : `gh api repos/.../branches/main/protection`
-- [ ] Décision sur le dépôt jetable `shipkit-validation` (gardé en l'attente d'un accord) — fichier : dépôt `shipkit-validation` — test : accord utilisateur
+- [x] Décision sur le dépôt jetable `shipkit-validation` : conservé comme preuve des checks — fichier : dépôt `shipkit-validation` — test : `gh pr checks 1`
 
 ## Journal
 
@@ -165,3 +165,4 @@ Périmètre : dépôt autonome installable en une ligne, commandes OpenCode loca
 | Version 1.1.0 pour le choix de mode | Ajout de fonctionnalité configurable, pas simple correction |
 | Build reproductible inter-plateformes via writers Node | `tar` et `gzip` système produisent des octets différents entre macOS et Linux |
 | CI `Tests` requise en branch protection | Aucun check n'existait dans ce dépôt ; les workflows ShipKit restent des templates |
+| PR de validation : CI verte, fusion `BLOCKED` | La protection exige bien une approbation humaine, pas seulement le check |
