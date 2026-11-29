@@ -123,6 +123,15 @@ Périmètre : dépôt autonome installable en une ligne, commandes OpenCode loca
 - [x] Branch protection : exiger le check `Tests` une fois la CI active sur `main` — fichier : dépôt `grand-chef/shipkit` — test : `gh api repos/.../branches/main/protection`
 - [x] Décision sur le dépôt jetable `shipkit-validation` : conservé comme preuve des checks — fichier : dépôt `shipkit-validation` — test : `gh pr checks 1`
 
+## Phase 16 — Découvrabilité et premier usage
+- [x] README.md en anglais avec promesse, schéma sécurité, démonstration et liens — fichier : `README.md` — test : `install.test.sh` + `release.test.sh`
+- [x] README.fr.md : traduction fidèle du README anglais — fichier : `README.fr.md` — test : relecture
+- [x] QUICKSTART.md : premier parcours en 5 minutes — fichier : `QUICKSTART.md` — test : relecture
+- [x] Dépôt d'exemple public avec les workflows actifs et une PR de démonstration — fichier : dépôt `grand-chef/shipkit-demo` — test : `gh pr checks 1 -R grand-chef/shipkit-demo` (review et approvals verts)
+- [x] Activer les Discussions sur le dépôt principal — fichier : dépôt `grand-chef/shipkit` — test : `gh api repos/grand-chef/shipkit --jq .has_discussions`
+- [x] Semer 3 issues `good first issue` réelles et utiles — fichier : dépôt `grand-chef/shipkit` — test : `gh issue list --label "good first issue"`
+- [x] Lier QUICKSTART, README.fr et le dépôt d'exemple depuis le README — fichier : `README.md` — test : relecture
+
 ## Journal
 
 | Décision | Raison |
@@ -166,3 +175,6 @@ Périmètre : dépôt autonome installable en une ligne, commandes OpenCode loca
 | Build reproductible inter-plateformes via writers Node | `tar` et `gzip` système produisent des octets différents entre macOS et Linux |
 | CI `Tests` requise en branch protection | Aucun check n'existait dans ce dépôt ; les workflows ShipKit restent des templates |
 | PR de validation : CI verte, fusion `BLOCKED` | La protection exige bien une approbation humaine, pas seulement le check |
+| README anglais en entrée, français en traduction | La découvertabilité open-source passe d'abord par l'anglais |
+| Dépôt de démonstration avec PR vivante | Voir les deux checks en action convertit mieux qu'une documentation |
+| 429 sur le script d'install OpenCode en CI | Erreur externe transitoire : relancer le job, ne pas assouplir le workflow |
